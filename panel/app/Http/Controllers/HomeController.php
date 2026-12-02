@@ -70,9 +70,13 @@ class HomeController extends Controller
                 $jobPermissions[] = 'times';
             }
 
+            $jobsWithNotes = Jobs_Note::whereIn('jobs_id', array_column($jobs, 'id'))
+                ->distinct()
+                ->pluck('jobs_id')
+                ->flip();
+
             foreach ($jobs as $j) {
-                $note =Jobs_Note::where('jobs_id',$j->id)->first();   
-                $j->getnotes = $note ? 'si' : 'no';
+                $j->getnotes = $jobsWithNotes->has($j->id) ? 'si' : 'no';
             }
 
             return view("home", compact("jobs", "jobPermissions"));

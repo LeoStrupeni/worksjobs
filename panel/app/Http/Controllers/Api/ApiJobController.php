@@ -163,8 +163,9 @@ class ApiJobController extends Controller
                   });
             });
             
-            $query->orderBy('estatusorder', 'ASC')
-                  ->orderBy('ordervisit', 'ASC');
+            $query->orderBy('ordervisit', 'ASC');
+            // ->orderBy('estatusorder', 'ASC')
+                  
             
             $jobs = $query->get();
             // Log::info('✅ getTodayJobs - ' . $jobs->count() . ' trabajos encontrados para ' . $user->email);
